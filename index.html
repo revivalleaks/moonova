@@ -1,0 +1,1381 @@
+
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Moonova</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f1724;
+            --card: #111827;
+            --muted: #9ca3af;
+            --accent: #7c3aed;
+            --glass: rgba(255, 255, 255, 0.03)
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(180deg, #071129 0%, #0f1724 100%);
+            color: #e6eef8;
+            min-height: 100vh
+        }
+
+        .app {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 20px;
+            padding: 20px
+        }
+
+        .sidebar {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 6px 24px rgba(2, 6, 23, 0.6);
+            height: calc(100vh - 40px);
+            position: sticky;
+            top: 20px;
+            overflow: auto
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px
+        }
+
+        .logo img {
+            width: 44px;
+            height: 44px
+        }
+
+        .logo h1 {
+            font-size: 16px;
+            margin: 0
+        }
+
+        .balance {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px
+        }
+
+        .coin {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            background: var(--glass)
+        }
+
+        .coin img {
+            width: 26px;
+            height: 26px
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .btn {
+            background: transparent;
+            border: 0;
+            color: inherit;
+            padding: 10px 12px;
+            text-align: left;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.02)
+        }
+
+        .btn.primary {
+            background: linear-gradient(90deg, var(--accent), #5b21b6);
+            color: white
+        }
+
+        .main {
+            padding: 24px
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px
+        }
+
+        .card {
+            background: var(--card);
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(2, 6, 23, 0.6)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px
+        }
+
+        .hidden {
+            display: none
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            background: #0b1220;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            color: inherit
+        }
+
+        label {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 6px;
+            display: block
+        }
+
+        .row {
+            display: flex;
+            gap: 8px
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-weight: 600
+        }
+
+        .small {
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px
+        }
+
+        .item img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 8px
+        }
+
+        .inv-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px
+        }
+
+        .inv-item img {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px
+        }
+
+        .auth {
+            max-width: 420px;
+            margin: 40px auto
+        }
+
+        .link {
+            color: #93c5fd;
+            cursor: pointer
+        }
+
+        footer {
+            opacity: 0.6;
+            font-size: 12px;
+            margin-top: 18px
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app-root">
+        <!-- AUTH SCREEN -->
+        <div id="auth-screen" class="auth card">
+            <h2>Bienvenido a Moonova!</h2>
+            <p class="small">Regístrate o inicia sesión con email.</p>
+            <div id="auth-forms">
+                <div id="register-form">
+                    <label>Email</label>
+                    <input id="reg-email" type="email" />
+                    <label>Contraseña</label>
+                    <input id="reg-pass" type="password" />
+                    <div style="height:8px"></div>
+                    <button id="btn-register" class="btn primary">Registrarse</button>
+                    <p class="small">¿Ya tenés cuenta? <span id="to-login" class="link">Iniciar sesión</span></p>
+                </div>
+                <div id="login-form" class="hidden">
+                    <label>Email</label>
+                    <input id="log-email" type="email" />
+                    <label>Contraseña</label>
+                    <input id="log-pass" type="password" />
+                    <div style="height:8px"></div>
+                    <button id="btn-login" class="btn primary">Iniciar sesión</button>
+                    <p class="small">¿No tenés cuenta? <span id="to-register" class="link">Registrate</span></p>
+                </div>
+            </div>
+            <footer>Reborn Made by Johan,OG for fyz/kinzu.</footer>
+        </div>
+
+        <!-- APP SCREEN -->
+        <div id="app-screen" class="app hidden">
+            <aside class="sidebar">
+                <div class="logo">
+                    <img src="https://moonova.ct.ws/img/moonovaico.png">
+                    <div>
+                        <h1>Moonova</h1>
+                        <div class="small">Invierte Y GANA!</div>
+                    </div>
+                </div>
+                <div class="balance card">
+                    <div class="coin">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Robux_2019_Logo_gold.svg/1103px-Robux_2019_Logo_gold.svg.png" />
+                        <div>
+                            <div style="font-weight:800" id="balance-amount">0</div>
+                            <div class="small">Robux</div>
+                        </div>
+                    </div>
+                </div>
+                <nav class="menu">
+                    <button class="btn" data-view="home">Inicio</button>
+                    <button class="btn" id="btn-store" data-view="store">Tienda</button>
+                    <button class="btn" id="btn-promos" data-view="promos">Promocodes</button>
+                    <button class="btn" id="btn-invest" data-view="invest">Invertir</button>
+                    <button class="btn" id="btn-logout">Cerrar sesión</button>
+                </nav>
+                <div style="margin-top:18px">
+                    <div class="small">Cuenta:</div>
+                    <div id="user-email" class="small" style="font-weight:700"></div>
+                </div>
+            </aside>
+
+            <main class="main">
+                <div class="topbar">
+                    <div class="small">Bienvenido A Moonova :D</div>
+                    <div class="small">Eclipse Studios™</div>
+                </div>
+
+                <div id="view-home" class="card">
+                    <h3>Inicio</h3>
+                    <p class="small">Usa el sidebar para navegar. Prueba apostar en Invertir, canjear Promocodes o comprar en Tienda.</p>
+                    <div style="height:12px"></div>
+                    <div class="grid">
+                        <div class="card">
+                            <h4>Balance</h4>
+                            <div class="small">Tu saldo actual de robux.</div>
+                            <div style="height:12px"></div>
+                            <div style="font-size:28px;font-weight:800" id="home-balance">0</div>
+                        </div>
+                        <div class="card">
+                            <h4>Inventario</h4>
+                            <div id="inventory" class="inv small">Sin items</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="view-store" class="card hidden">
+                    <h3>Tienda</h3>
+                    <div style="height:8px"></div>
+                    <div id="store-area" class="store-grid"></div>
+                    <div style="height:12px"></div>
+                    <div id="store-admin" class="hidden card">
+                        <h4>Agregar item (admin)</h4>
+                        <label>Nombre</label><input id="item-name" />
+                        <label>Precio (robux)</label><input id="item-price" type="number" />
+                        <label>Tag text</label><input id="item-tag" />
+                        <label>Tag bg color (hex)</label><input id="item-bg" placeholder="#f59e0b" />
+                        <label>Tag text color (hex)</label><input id="item-color" placeholder="#000000" />
+                        <label>URL Imagen</label><input id="item-img" placeholder="https://..." />
+                        <div style="height:8px"></div>
+                        <button id="btn-add-item" class="btn primary">Añadir item</button>
+                    </div>
+                </div>
+
+                <div id="view-promos" class="card hidden">
+                    <h3>Promocodes</h3>
+                    <div style="height:8px"></div>
+                    <label>Canjear código</label>
+                    <div class="row"><input id="promo-input" placeholder="CODIGO123" /><button id="btn-redeem" class="btn primary">Canjear</button></div>
+                    <div style="height:12px"></div>
+                    <div id="promo-list" class="small"></div>
+                    <div id="promo-admin" class="hidden card" style="margin-top:12px">
+                        <h4>Crear código</h4>
+                        <label>Nombre del código</label><input id="new-code" placeholder="REGALO10" />
+                        <label>Tipo de recompensa</label>
+                        <select id="new-type"><option value="robux">Robux</option></select>
+                        <label>Cantidad</label><input id="new-amt" type="number" value="10" />
+                        <div style="height:8px"></div>
+                        <button id="btn-create-code" class="btn primary">Crear Código</button>
+                    </div>
+                </div>
+
+                <div id="view-invest" class="card hidden">
+                    <h3>Invertir / Apostar</h3>
+                    <div class="small">Apostá una cantidad. Probabilidades: 50% perder, 40% ganar, 10% empatar (recuperás).</div>
+                    <div style="height:12px"></div>
+                    <label>Ingrese cantidad a apostar</label>
+                    <div class="row"><input id="invest-amt" type="number" min="1" value="10" /><button id="btn-do-invest" class="btn primary">Apostar</button></div>
+                    <div style="height:12px"></div>
+                    <div id="invest-result" class="small"></div>
+                </div>
+
+            </main>
+        </div>
+
+    </div>
+
+    <!-- Firebase + App Logic -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+  apiKey: "AIzaSyDShot6-78TWv7SvMpLtS99cHNIJYXZA-g",
+  authDomain: "moonova-db339.firebaseapp.com",
+  projectId: "moonova-db339",
+  storageBucket: "moonova-db339.firebasestorage.app",
+  messagingSenderId: "155170667751",
+  appId: "1:155170667751:web:79396facc1310ddcbb3642"
+};
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        const qs = s => document.querySelector(s);
+        const qsa = s => document.querySelectorAll(s);
+        const isAdminEmail = email => email === 'kinzutestingweblmfao@gmail.com;
+
+        // Auth UI
+        const authScreen = qs('#auth-screen');
+        const appScreen = qs('#app-screen');
+        const balanceAmount = qs('#balance-amount');
+        const homeBalance = qs('#home-balance');
+        const userEmailEl = qs('#user-email');
+        const inventoryEl = qs('#inventory');
+
+        qs('#to-login').addEventListener('click', () => {
+            qs('#register-form').classList.add('hidden');
+            qs('#login-form').classList.remove('hidden')
+        });
+        qs('#to-register').addEventListener('click', () => {
+            qs('#register-form').classList.remove('hidden');
+            qs('#login-form').classList.add('hidden')
+        });
+
+        qs('#btn-register').addEventListener('click', async () => {
+            const email = qs('#reg-email').value.trim();
+            const pass = qs('#reg-pass').value;
+            if (!email || !pass) return alert('completa email y contraseña');
+            try {
+                const userCred = await auth.createUserWithEmailAndPassword(email, pass);
+                await db.collection('users').doc(userCred.user.uid).set({
+                    email,
+                    robux: 0,
+                    inventory: []
+                });
+            } catch (e) {
+                alert('Error: ' + e.message)
+            }
+        });
+
+        qs('#btn-login').addEventListener('click', async () => {
+            const email = qs('#log-email').value.trim();
+            const pass = qs('#log-pass').value;
+            if (!email || !pass) return alert('completa email y contraseña');
+            try {
+                await auth.signInWithEmailAndPassword(email, pass);
+            } catch (e) {
+                alert('Error: ' + e.message)
+            }
+        });
+
+        qs('#btn-logout').addEventListener('click', () => auth.signOut());
+
+        let userDocUnsub = null;
+        auth.onAuthStateChanged(async user => {
+            if (user) {
+                authScreen.classList.add('hidden');
+                appScreen.classList.remove('hidden');
+                userEmailEl.textContent = user.email;
+                if (isAdminEmail(user.email)) {
+                    qs('#promo-admin').classList.remove('hidden');
+                    qs('#store-admin').classList.remove('hidden');
+                } else {
+                    qs('#promo-admin').classList.add('hidden');
+                    qs('#store-admin').classList.add('hidden')
+                }
+
+                if (userDocUnsub) userDocUnsub();
+                const userRef = db.collection('users').doc(user.uid);
+                userDocUnsub = userRef.onSnapshot(doc => {
+                    const data = doc.data() || {};
+                    const robux = data.robux || 0;
+                    balanceAmount.textContent = robux;
+                    homeBalance.textContent = robux;
+                    if (data.inventory && data.inventory.length) {
+                        inventoryEl.innerHTML = '';
+                        data.inventory.forEach(it => {
+                            const div = document.createElement('div');
+                            div.className = 'inv-item';
+                            div.innerHTML = `<img src="${it.img||'https://via.placeholder.com/24'}" /> <span>${it.name}</span>`;
+                            inventoryEl.appendChild(div);
+                        });
+                    } else inventoryEl.textContent = 'Sin items';
+                });
+
+                const udoc = await userRef.get();
+                if (!udoc.exists) {
+                    await userRef.set({
+                        email: user.email,
+                        robux: 0,
+                        inventory: []
+                    })
+                }
+
+                loadPromos();
+                loadStore();
+            } else {
+                if (userDocUnsub) userDocUnsub();
+                authScreen.classList.remove('hidden');
+                appScreen.classList.add('hidden');
+            }
+        });
+
+        qsa('.menu .btn').forEach(b => b.addEventListener('click', () => showView(b.dataset.view || b.getAttribute('data-view'))));
+
+        function showView(v) {
+            ['home', 'store', 'promos', 'invest'].forEach(x => qs('#view-' + x).classList.add('hidden'));
+            if (v) qs('#view-' + v).classList.remove('hidden');
+        }
+        showView('home');
+
+        // Invest logic
+        qs('#btn-do-invest').addEventListener('click', async () => {
+            const amt = Math.max(1, parseInt(qs('#invest-amt').value || 0));
+            const user = auth.currentUser;
+            if (!user) return alert('No logeado');
+            const userRef = db.collection('users').doc(user.uid);
+            const snap = await userRef.get();
+            const data = snap.data() || {};
+            const bal = data.robux || 0;
+            if (amt > bal) return alert('Saldo insuficiente');
+            const r = Math.floor(Math.random() * 100);
+            let result = '';
+            if (r < 50) {
+                await userRef.update({
+                    robux: bal - amt
+                });
+                result = `Perdiste ${amt} robux.`;
+                animateResult('lose', result);
+            } else if (r < 90) {
+                await userRef.update({
+                    robux: bal + amt
+                });
+                result = `Ganaste ${amt} robux!`;
+                animateResult('win', result);
+            } else {
+                result = `Empate — recuperás tu apuesta.`;
+                animateResult('draw', result);
+            }
+        });
+
+        function animateResult(type, text) {
+            const el = qs('#invest-result');
+            el.textContent = text;
+            el.classList.remove('result-win', 'result-lose');
+            if (type === 'win') el.classList.add('result-win');
+            if (type === 'lose') el.classList.add('result-lose');
+            if (type === 'win') popConfetti();
+        }
+
+        function popConfetti() {
+            const div = document.createElement('div');
+            div.style.position = 'fixed';
+            div.style.left = '50%';
+            div.style.top = '20%';
+            div.style.zIndex = 9999;
+            div.textContent = '🎉';
+            div.style.fontSize = '40px';
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 900)
+        }
+
+        async function loadPromos() {
+            const snap = await db.collection('promocodes').orderBy('createdAt', 'desc').limit(50).get();
+            const list = snap.docs.map(d => ({
+                id: d.id,
+                ...d.data()
+            }));
+            qs('#promo-list').innerHTML = list.map(p => `<div style="margin-bottom:6px"><strong>${p.code}</strong> — ${p.rewardAmount} ${p.rewardType} — creado por ${p.createdByEmail||'unknown'}</div>`).join('') || '<div class="small">No hay codes</div>';
+        }
+
+        qs('#btn-create-code').addEventListener('click', async () => {
+            const user = auth.currentUser;
+            if (!user) return alert('No logeado');
+            if (!isAdminEmail(user.email)) return alert('No autorizado');
+            const code = qs('#new-code').value.trim();
+            const type = qs('#new-type').value;
+            const amt = parseInt(qs('#new-amt').value) || 0;
+            if (!code || amt <= 0) return alert('completa los campos');
+            await db.collection('promocodes').doc(code).set({
+                code,
+                rewardType: type,
+                rewardAmount: amt,
+                createdBy: user.uid,
+                createdByEmail: user.email,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                usedBy: []
+            });
+            alert('Código creado: ' + code);
+            loadPromos();
+        });
+
+        qs('#btn-redeem').addEventListener('click', async () => {
+            const code = qs('#promo-input').value.trim();
+            if (!code) return;
+            const user = auth.currentUser;
+            if (!user) return alert('No logeado');
+            const docRef = db.collection('promocodes').doc(code);
+            const doc = await docRef.get();
+            if (!doc.exists) return alert('Código inválido');
+            const data = doc.data();
+            if ((data.usedBy || []).includes(user.uid)) return alert('Ya usaste este código');
+            if (data.rewardType === 'robux') {
+                await db.collection('users').doc(user.uid).update({
+                    robux: firebase.firestore.FieldValue.increment(data.rewardAmount)
+                })
+            }
+            await docRef.update({
+                usedBy: firebase.firestore.FieldValue.arrayUnion(user.uid)
+            });
+            alert('Código canjeado: +' + data.rewardAmount + ' ' + data.rewardType);
+            loadPromos();
+        });
+
+        async function loadStore() {
+            const snap = await db.collection('store').orderBy('createdAt', 'desc').get();
+            const items = snap.docs.map(d => ({
+                id: d.id,
+                ...d.data()
+            }));
+            const area = qs('#store-area');
+            area.innerHTML = '';
+            items.forEach(it => {
+                const div = document.createElement('div');
+                div.className = 'card item';
+                div.innerHTML = `
+          ${it.img?`<img src="${it.img}" />`:''}
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:800">${it.name}</div>
+              <div class="small">${it.price} robux</div>
+            </div>
+            <div style="text-align:right">
+              <div class="tag" style="background:${it.tagBg||'#fde68a'};color:${it.tagColor||'#111'}">${it.tag||''}</div>
+              <div style="height:8px"></div>
+              <button class="btn buy-btn">Comprar</button>
+            </div>
+          </div>
+        `;
+                div.querySelector('.buy-btn').addEventListener('click', () => buyItem(it));
+                area.appendChild(div);
+            });
+        }
+
+        qs('#btn-add-item').addEventListener('click', async () => {
+            const user = auth.currentUser;
+            if (!user || !isAdminEmail(user.email)) return alert('No autorizado');
+            const name = qs('#item-name').value.trim();
+            const price = parseInt(qs('#item-price').value) || 0;
+            const tag = qs('#item-tag').value.trim();
+            const tagBg = qs('#item-bg').value.trim() || '#fde68a';
+            const tagColor = qs('#item-color').value.trim() || '#111';
+            const img = qs('#item-img').value.trim() || '';
+            if (!name || price <= 0) return alert('Completa nombre y precio');
+            await db.collection('store').add({
+                name,
+                price,
+                tag,
+                tagBg,
+                tagColor,
+                img,
+                createdBy: user.uid,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            alert('Item añadido');
+            loadStore();
+        });
+
+        async function buyItem(item) {
+            const user = auth.currentUser;
+            if (!user) return alert('No logeado');
+            const uref = db.collection('users').doc(user.uid);
+            const doc = await uref.get();
+            const data = doc.data() || {};
+            const bal = data.robux || 0;
+            if (bal < item.price) return alert('Saldo insuficiente');
+            await uref.update({
+                robux: firebase.firestore.FieldValue.increment(-item.price),
+                inventory: firebase.firestore.FieldValue.arrayUnion({
+                    name: item.name,
+                    img: item.img || ''
+                })
+            });
+            alert('Compraste: ' + item.name);
+        }
+    </script>
+
+    <script>
+        // Ocultar los códigos promocionales en la pantalla de Promocodes
+        const promoList = document.getElementById('promo-list');
+        if (promoList) {
+            promoList.style.display = 'none';
+        }
+    </script>
+
+    <script>
+        const link = document.createElement('link');
+        link.rel = 'icon';
+        link.type = 'image/png';
+        link.href = 'https://moonova.ct.ws/img/moonovaico.png'; // URL de tu logo
+        document.head.appendChild(link);
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const adminEmail = 'kinzutestingweblmfao@gmail.com';
+            let adminPanelVisible = false;
+
+            // Crear panel flotante
+            const panel = document.createElement('div');
+            panel.style.position = 'fixed';
+            panel.style.top = '50%';
+            panel.style.left = '50%';
+            panel.style.transform = 'translate(-50%, -50%)';
+            panel.style.background = 'rgba(15,23,36,0.95)';
+            panel.style.color = '#e6eef8';
+            panel.style.padding = '20px';
+            panel.style.borderRadius = '12px';
+            panel.style.boxShadow = '0 8px 32px rgba(0,0,0,0.8)';
+            panel.style.zIndex = 9999;
+            panel.style.width = '320px';
+            panel.style.maxWidth = '90%';
+            panel.style.display = 'none';
+            panel.innerHTML = `
+    <h3 style="margin-top:0;">Panel Admin</h3>
+    <div style="margin-bottom:12px;">
+      <h4>Regalar Robux</h4>
+      <label>Email:</label><input id="gift-email" type="email" style="width:100%;margin-bottom:6px;"/>
+      <label>Cantidad:</label><input id="gift-amt" type="number" style="width:100%;margin-bottom:6px;"/>
+      <label>Mensaje:</label><input id="gift-msg" type="text" style="width:100%;margin-bottom:6px;"/>
+      <button id="gift-robux" class="btn primary" style="width:100%;">Enviar Robux</button>
+    </div>
+    <div>
+      <h4>Regalar Item</h4>
+      <label>Email:</label><input id="gift-item-email" type="email" style="width:100%;margin-bottom:6px;"/>
+      <label>URL Imagen:</label><input id="gift-item-img" type="text" style="width:100%;margin-bottom:6px;"/>
+      <label>Mensaje:</label><input id="gift-item-msg" type="text" style="width:100%;margin-bottom:6px;"/>
+      <button id="gift-item" class="btn primary" style="width:100%;">Enviar Item</button>
+    </div>
+    <button id="close-admin-panel" class="btn" style="margin-top:12px;width:100%;">Cerrar Panel</button>
+  `;
+            document.body.appendChild(panel);
+
+            // Mostrar/Ocultar panel con tecla Insert
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Insert') {
+                    const user = auth.currentUser;
+                    if (user && user.email === adminEmail) {
+                        adminPanelVisible = !adminPanelVisible;
+                        panel.style.display = adminPanelVisible ? 'block' : 'none';
+                    }
+                }
+            });
+
+            // Cerrar panel
+            panel.querySelector('#close-admin-panel').addEventListener('click', () => {
+                adminPanelVisible = false;
+                panel.style.display = 'none';
+            });
+
+            // Función enviar Robux
+            panel.querySelector('#gift-robux').addEventListener('click', async () => {
+                const email = panel.querySelector('#gift-email').value.trim();
+                const amt = parseInt(panel.querySelector('#gift-amt').value) || 0;
+                const msg = panel.querySelector('#gift-msg').value.trim();
+                if (!email || amt <= 0) {
+                    return alert('Completa email y cantidad');
+                }
+
+                try {
+                    const snap = await db.collection('users').where('email', '==', email).get();
+                    if (snap.empty) return alert('Usuario no encontrado');
+                    const uid = snap.docs[0].id;
+                    await db.collection('users').doc(uid).update({
+                        robux: firebase.firestore.FieldValue.increment(amt)
+                    });
+                    if (msg) await db.collection('messages').add({
+                        to: uid,
+                        from: adminEmail,
+                        message: msg,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                    alert(`Se enviaron ${amt} Robux a ${email}`);
+                } catch (err) {
+                    alert('Error: ' + err.message);
+                }
+            });
+
+            // Función enviar Item
+            panel.querySelector('#gift-item').addEventListener('click', async () => {
+                const email = panel.querySelector('#gift-item-email').value.trim();
+                const img = panel.querySelector('#gift-item-img').value.trim();
+                const msg = panel.querySelector('#gift-item-msg').value.trim();
+                if (!email || !img) {
+                    return alert('Completa email y URL de la imagen');
+                }
+
+                try {
+                    const snap = await db.collection('users').where('email', '==', email).get();
+                    if (snap.empty) return alert('Usuario no encontrado');
+                    const uid = snap.docs[0].id;
+                    await db.collection('users').doc(uid).update({
+                        inventory: firebase.firestore.FieldValue.arrayUnion({
+                            name: 'Regalo',
+                            img
+                        })
+                    });
+                    if (msg) await db.collection('messages').add({
+                        to: uid,
+                        from: adminEmail,
+                        message: msg,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                    alert(`Item enviado a ${email}`);
+                } catch (err) {
+                    alert('Error: ' + err.message);
+                }
+            });
+        });
+    </script>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const adminEmail = "kinzutestingweblmfao@gmail.com";
+
+            // --- BOTÓN FLOTANTE ---
+            const halloweenBtn = document.createElement("button");
+            halloweenBtn.textContent = "🎃 Evento de Halloween";
+            Object.assign(halloweenBtn.style, {
+                position: "fixed",
+                bottom: "20px",
+                right: "20px",
+                background: "linear-gradient(135deg, orange, darkorange)",
+                color: "white",
+                border: "none",
+                padding: "12px 20px",
+                fontSize: "16px",
+                fontWeight: "bold",
+                borderRadius: "12px",
+                cursor: "pointer",
+                boxShadow: "0 4px 10px rgba(0,0,0,0.3)",
+                zIndex: "9999"
+            });
+            document.body.appendChild(halloweenBtn);
+
+            // --- PANEL MODERNO ---
+            const panel = document.createElement("div");
+            Object.assign(panel.style, {
+                position: "fixed",
+                top: "0",
+                left: "0",
+                width: "100%",
+                height: "100%",
+                background: "rgba(0,0,0,0.85)",
+                color: "white",
+                display: "none",
+                overflowY: "auto",
+                zIndex: "10000"
+            });
+            panel.innerHTML = `
+    <div style="max-width:900px;margin:40px auto;background:#1e1e1e;
+      padding:25px;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,0.6)">
+      <h2 style="margin:0 0 20px;font-size:26px">Recompensas 🎃</h2>
+      <div id="missions-list"></div>
+      <div id="admin-tools" style="margin-top:20px"></div>
+      <button id="close-panel" style="
+        margin-top:20px;padding:12px 20px;
+        background:red;color:white;font-weight:bold;
+        border:none;border-radius:8px;cursor:pointer">
+        Cerrar
+      </button>
+    </div>
+  `;
+            document.body.appendChild(panel);
+
+            halloweenBtn.onclick = () => {
+                loadMissions();
+                panel.style.display = "block";
+            };
+            panel.querySelector("#close-panel").onclick = () => {
+                panel.style.display = "none";
+            };
+
+            // --- CARGAR MISIONES ---
+            async function loadMissions() {
+                const list = panel.querySelector("#missions-list");
+                list.innerHTML = "<p>Cargando misiones...</p>";
+                const snap = await db.collection("missions").orderBy("createdAt", "desc").get();
+                const user = auth.currentUser;
+                const missions = snap.docs.map(d => ({
+                    id: d.id,
+                    ...d.data()
+                }));
+                list.innerHTML = "";
+
+                missions.forEach(m => {
+                    const div = document.createElement("div");
+                    Object.assign(div.style, {
+                        background: "#2a2a2a",
+                        padding: "15px",
+                        margin: "10px 0",
+                        borderRadius: "10px",
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center"
+                    });
+
+                    const now = Date.now();
+                    const unlockTime = m.createdAt.toMillis() + (m.waitHours * 3600000);
+                    const unlocked = now >= unlockTime;
+                    const timeLeft = Math.ceil((unlockTime - now) / 60000);
+
+                    let rewardHTML = m.rewardType === "robux" ?
+                        `<span style="color:#facc15;font-weight:bold">${m.amount} Robux</span>` :
+                        `<img src="${m.img}" style="height:40px;border-radius:6px;vertical-align:middle;margin-right:8px"> 
+           <span>${m.itemName}</span>`;
+
+                    div.innerHTML = `
+        <div>
+          <h3 style="margin:0 0 6px">${m.name}</h3>
+          <p style="margin:0">Recompensa: ${rewardHTML}</p>
+          <small style="color:#aaa">
+            ${unlocked ? "✅ Disponible" : "⏳ Disponible en " + timeLeft + " min"}
+          </small>
+        </div>
+        <div>
+          <button class="claim-btn" style="
+            padding:8px 12px;border:none;border-radius:6px;
+            background:${unlocked ? 'green':'#555'};
+            color:white;font-weight:bold;cursor:${unlocked?'pointer':'not-allowed'}">
+            ${m.claimedBy?.includes(user?.email) ? "Reclamado" : "Reclamar"}
+          </button>
+        </div>
+      `;
+
+                    // Reclamar misión
+                    const claimBtn = div.querySelector(".claim-btn");
+                    if (unlocked && !(m.claimedBy ? .includes(user ? .email))) {
+                        claimBtn.onclick = async () => {
+                            const userRef = db.collection("users").doc(user.uid);
+                            if (m.rewardType === "robux") {
+                                await userRef.update({
+                                    robux: firebase.firestore.FieldValue.increment(m.amount)
+                                });
+                            } else {
+                                await userRef.update({
+                                    inventory: firebase.firestore.FieldValue.arrayUnion({
+                                        name: m.itemName,
+                                        img: m.img
+                                    })
+                                });
+                            }
+                            await db.collection("missions").doc(m.id).update({
+                                claimedBy: firebase.firestore.FieldValue.arrayUnion(user.email)
+                            });
+                            alert("🎉 Recompensa reclamada!");
+                            loadMissions();
+                        };
+                    } else {
+                        claimBtn.disabled = true;
+                    }
+
+                    // --- Opciones admin ---
+                    if (user && user.email === adminEmail) {
+                        const editBtns = document.createElement("div");
+                        editBtns.innerHTML = `
+          <button class="edit-btn" style="margin-right:6px;padding:6px 10px;
+            background:#facc15;border:none;border-radius:6px;cursor:pointer">✏️ Editar</button>
+          <button class="delete-btn" style="padding:6px 10px;
+            background:#dc2626;color:white;border:none;border-radius:6px;cursor:pointer">🗑️ Eliminar</button>
+        `;
+                        div.appendChild(editBtns);
+
+                        // Editar misión
+                        editBtns.querySelector(".edit-btn").onclick = async () => {
+                            openMissionForm(m);
+                        };
+
+                        // Eliminar misión
+                        editBtns.querySelector(".delete-btn").onclick = async () => {
+                            if (confirm("¿Eliminar esta misión?")) {
+                                await db.collection("missions").doc(m.id).delete();
+                                loadMissions();
+                            }
+                        };
+                    }
+
+                    list.appendChild(div);
+                });
+
+                // --- Herramientas admin: botón añadir ---
+                const adminTools = panel.querySelector("#admin-tools");
+                adminTools.innerHTML = "";
+                if (user && user.email === adminEmail) {
+                    const addBtn = document.createElement("button");
+                    addBtn.textContent = "➕ Añadir misión";
+                    Object.assign(addBtn.style, {
+                        padding: "10px 16px",
+                        background: "#16a34a",
+                        color: "white",
+                        border: "none",
+                        borderRadius: "8px",
+                        fontWeight: "bold",
+                        cursor: "pointer"
+                    });
+                    addBtn.onclick = () => openMissionForm();
+                    adminTools.appendChild(addBtn);
+                }
+            }
+
+            // --- FORMULARIO MODERNO PARA CREAR/EDITAR ---
+            function openMissionForm(mission = null) {
+                const overlay = document.createElement("div");
+                Object.assign(overlay.style, {
+                    position: "fixed",
+                    top: 0,
+                    left: 0,
+                    width: "100%",
+                    height: "100%",
+                    background: "rgba(0,0,0,0.8)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    zIndex: "10001"
+                });
+
+                overlay.innerHTML = `
+      <div style="background:#222;padding:20px;border-radius:12px;width:400px;color:white">
+        <h3>${mission ? "✏️ Editar misión" : "➕ Nueva misión"}</h3>
+        <label>Nombre:<br><input id="mf-name" style="width:100%;padding:6px" value="${mission?.name||''}"></label><br><br>
+        <label>Tipo recompensa:<br>
+          <select id="mf-type" style="width:100%;padding:6px">
+            <option value="robux" ${mission?.rewardType==="robux"?"selected":""}>Robux</option>
+            <option value="item" ${mission?.rewardType==="item"?"selected":""}>Item</option>
+          </select>
+        </label><br><br>
+        <div id="mf-robux" style="display:${mission?.rewardType==="robux"?"block":"none"}">
+          <label>Cantidad Robux:<br><input type="number" id="mf-amount" style="width:100%;padding:6px" value="${mission?.amount||0}"></label>
+        </div>
+        <div id="mf-item" style="display:${mission?.rewardType==="item"?"block":"none"}">
+          <label>Nombre Item:<br><input id="mf-itemName" style="width:100%;padding:6px" value="${mission?.itemName||''}"></label><br><br>
+          <label>Imagen URL:<br><input id="mf-img" style="width:100%;padding:6px" value="${mission?.img||''}"></label>
+        </div><br>
+        <label>Tiempo de espera (horas):<br><input type="number" id="mf-wait" style="width:100%;padding:6px" value="${mission?.waitHours||1}"></label><br><br>
+        <button id="mf-save" style="padding:10px;background:green;color:white;border:none;border-radius:6px;font-weight:bold">
+          Guardar
+        </button>
+        <button id="mf-cancel" style="padding:10px;background:#555;color:white;border:none;border-radius:6px;margin-left:10px">
+          Cancelar
+        </button>
+      </div>
+    `;
+                document.body.appendChild(overlay);
+
+                // Cambiar inputs según tipo
+                const typeSel = overlay.querySelector("#mf-type");
+                const robuxDiv = overlay.querySelector("#mf-robux");
+                const itemDiv = overlay.querySelector("#mf-item");
+                typeSel.onchange = () => {
+                    robuxDiv.style.display = typeSel.value === "robux" ? "block" : "none";
+                    itemDiv.style.display = typeSel.value === "item" ? "block" : "none";
+                };
+
+                // Guardar
+                overlay.querySelector("#mf-save").onclick = async () => {
+                    const name = overlay.querySelector("#mf-name").value;
+                    const rewardType = typeSel.value;
+                    const waitHours = parseInt(overlay.querySelector("#mf-wait").value);
+                    let data = {
+                        name,
+                        rewardType,
+                        waitHours,
+                        claimedBy: []
+                    };
+                    if (rewardType === "robux") {
+                        data.amount = parseInt(overlay.querySelector("#mf-amount").value);
+                    } else {
+                        data.itemName = overlay.querySelector("#mf-itemName").value;
+                        data.img = overlay.querySelector("#mf-img").value;
+                    }
+                    if (mission) {
+                        await db.collection("missions").doc(mission.id).update(data);
+                    } else {
+                        data.createdAt = firebase.firestore.Timestamp.now();
+                        await db.collection("missions").add(data);
+                    }
+                    overlay.remove();
+                    loadMissions();
+                };
+
+                // Cancelar
+                overlay.querySelector("#mf-cancel").onclick = () => overlay.remove();
+            }
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const adminEmail = "kinzutestingweblmfao@gmail.com";
+
+            // Reemplazo de loadStore con soporte de botón eliminar
+            async function loadStore() {
+                const snap = await db.collection('store').orderBy('createdAt', 'desc').get();
+                const items = snap.docs.map(d => ({
+                    id: d.id,
+                    ...d.data()
+                }));
+                const area = document.getElementById('store-area');
+                area.innerHTML = '';
+
+                const user = auth.currentUser;
+
+                items.forEach(it => {
+                    const div = document.createElement('div');
+                    div.className = 'card item';
+                    div.innerHTML = `
+        ${it.img?`<img src="${it.img}" />`:''}
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-weight:800">${it.name}</div>
+            <div class="small">${it.price} robux</div>
+          </div>
+          <div style="text-align:right">
+            <div class="tag" style="background:${it.tagBg||'#fde68a'};color:${it.tagColor||'#111'}">${it.tag||''}</div>
+            <div style="height:8px"></div>
+            <button class="btn buy-btn">Comprar</button>
+          </div>
+        </div>
+      `;
+
+                    // Acción comprar
+                    div.querySelector('.buy-btn').addEventListener('click', () => buyItem(it));
+
+                    // Si es admin, añadir botón eliminar
+                    if (user && user.email === adminEmail) {
+                        const delBtn = document.createElement('button');
+                        delBtn.textContent = "Eliminar";
+                        delBtn.className = "btn";
+                        delBtn.style.marginTop = "6px";
+                        delBtn.addEventListener('click', async () => {
+                            if (confirm(`¿Eliminar el item "${it.name}" de la tienda?`)) {
+                                await db.collection('store').doc(it.id).delete();
+                                alert("Item eliminado de la tienda");
+                                loadStore();
+                            }
+                        });
+                        div.querySelector('div[style*="text-align:right"]').appendChild(delBtn);
+                    }
+
+                    area.appendChild(div);
+                });
+            }
+
+            // Sobreescribimos la función global loadStore
+            window.loadStore = loadStore;
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const sidebarMenu = document.querySelector(".sidebar .menu");
+            if (!sidebarMenu) return;
+
+            // Crear botón Inventario
+            const btnInventory = document.createElement("button");
+            btnInventory.textContent = "Inventario";
+            btnInventory.className = "btn";
+            btnInventory.style.fontWeight = "600";
+            sidebarMenu.appendChild(btnInventory);
+
+            // Crear panel de inventario grande
+            const panelInventory = document.createElement("div");
+            Object.assign(panelInventory.style, {
+                position: "fixed",
+                top: "50%",
+                left: "50%",
+                transform: "translate(-50%, -50%)",
+                background: "#1e1e1e",
+                color: "#fff",
+                padding: "30px",
+                borderRadius: "16px",
+                boxShadow: "0 12px 40px rgba(0,0,0,0.8)",
+                zIndex: "10000",
+                width: "90%",
+                maxWidth: "900px",
+                maxHeight: "85vh",
+                overflowY: "auto",
+                display: "none"
+            });
+            panelInventory.innerHTML = `
+    <h2 style="margin-top:0;margin-bottom:20px;text-align:center;">📦 Tu Inventario</h2>
+    <div id="inventory-items" style="
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+      gap:20px;
+    "></div>
+    <button id="close-inv" style="
+      margin-top:30px;padding:12px 20px;
+      background:red;color:white;font-weight:bold;
+      border:none;border-radius:10px;cursor:pointer;
+      display:block;margin-left:auto;margin-right:auto;
+    ">Cerrar</button>
+  `;
+            document.body.appendChild(panelInventory);
+
+            const invItemsContainer = panelInventory.querySelector("#inventory-items");
+            const closeBtn = panelInventory.querySelector("#close-inv");
+
+            // Cerrar panel
+            closeBtn.addEventListener("click", () => {
+                panelInventory.style.display = "none";
+            });
+
+            // Mostrar inventario al clickear el botón
+            btnInventory.addEventListener("click", async () => {
+                const user = auth.currentUser;
+                if (!user) return alert("No estás logueado.");
+
+                const userDoc = await db.collection("users").doc(user.uid).get();
+                const data = userDoc.data() || {};
+                const inventory = data.inventory || [];
+
+                invItemsContainer.innerHTML = "";
+                if (!inventory.length) {
+                    invItemsContainer.innerHTML = "<p style='text-align:center;'>Sin items</p>";
+                } else {
+                    inventory.forEach(it => {
+                        const card = document.createElement("div");
+                        Object.assign(card.style, {
+                            background: "#2a2a2a",
+                            borderRadius: "12px",
+                            padding: "12px",
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "center",
+                            textAlign: "center",
+                            boxShadow: "0 4px 12px rgba(0,0,0,0.5)"
+                        });
+
+                        const img = document.createElement("img");
+                        img.src = it.img || "https://via.placeholder.com/80";
+                        img.alt = it.name;
+                        img.style.width = "80px";
+                        img.style.height = "80px";
+                        img.style.borderRadius = "12px";
+                        img.style.marginBottom = "12px";
+
+                        const name = document.createElement("div");
+                        name.textContent = it.name;
+                        name.style.fontWeight = "700";
+                        name.style.fontSize = "16px";
+                        name.style.marginBottom = "6px";
+
+                        const tag = document.createElement("div");
+                        tag.textContent = it.tag || "";
+                        tag.style.fontSize = "14px";
+                        tag.style.fontWeight = "600";
+                        tag.style.background = "rgba(255,255,255,0.1)";
+                        tag.style.padding = "4px 8px";
+                        tag.style.borderRadius = "8px";
+
+                        card.appendChild(img);
+                        card.appendChild(name);
+                        card.appendChild(tag);
+
+                        invItemsContainer.appendChild(card);
+                    });
+                }
+
+                panelInventory.style.display = "block";
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Crear contenedor principal
+            const xpContainer = document.createElement("div");
+            xpContainer.style.background = "#1e293b";
+            xpContainer.style.padding = "15px";
+            xpContainer.style.margin = "15px auto";
+            xpContainer.style.maxWidth = "600px";
+            xpContainer.style.borderRadius = "12px";
+            xpContainer.style.boxShadow = "0 4px 12px rgba(0,0,0,0.5)";
+            xpContainer.style.fontFamily = "Arial, sans-serif";
+            xpContainer.style.textAlign = "center";
+            xpContainer.style.color = "#f1f5f9";
+
+            // Texto de nivel
+            const levelText = document.createElement("div");
+            levelText.style.fontWeight = "bold";
+            levelText.style.fontSize = "18px";
+            levelText.style.marginBottom = "6px";
+            xpContainer.appendChild(levelText);
+
+            // Texto de rango
+            const rankText = document.createElement("div");
+            rankText.style.fontSize = "16px";
+            rankText.style.marginBottom = "10px";
+            rankText.style.color = "#38bdf8"; // celeste para destacar
+            xpContainer.appendChild(rankText);
+
+            // Barra de XP
+            const barOuter = document.createElement("div");
+            barOuter.style.width = "100%";
+            barOuter.style.height = "24px";
+            barOuter.style.background = "#334155";
+            barOuter.style.borderRadius = "8px";
+            barOuter.style.overflow = "hidden";
+            xpContainer.appendChild(barOuter);
+
+            const barInner = document.createElement("div");
+            barInner.style.height = "100%";
+            barInner.style.width = "0%";
+            barInner.style.background = "linear-gradient(90deg, #4ade80, #22c55e)";
+            barInner.style.transition = "width 0.5s ease";
+            barInner.style.textAlign = "center";
+            barInner.style.fontSize = "14px";
+            barInner.style.fontWeight = "bold";
+            barInner.style.color = "#fff";
+            barInner.style.lineHeight = "24px";
+            barOuter.appendChild(barInner);
+
+            // Insertar en la página
+            const main = document.querySelector("main") || document.body;
+            main.prepend(xpContainer);
+
+            // 📦 Guardado local
+            let level = parseInt(localStorage.getItem("level") || "1");
+            let xp = parseInt(localStorage.getItem("xp") || "0");
+
+            // Rangos según nivel
+            function getRank(lvl) {
+                if (lvl <= 5) return "Novato";
+                if (lvl <= 10) return "Aprendiz";
+                if (lvl <= 20) return "Guerrero";
+                if (lvl <= 30) return "Maestro";
+                return "Leyenda";
+            }
+
+            function updateBar() {
+                const percent = (xp / 100) * 100;
+                levelText.textContent = `Nivel: ${level}`;
+                rankText.textContent = `Rango: ${getRank(level)}`;
+                barInner.style.width = percent + "%";
+                barInner.textContent = `${xp} XP`;
+            }
+
+            function addXP(amount) {
+                xp += amount;
+                if (xp >= 100) {
+                    xp -= 100;
+                    level++;
+                }
+                localStorage.setItem("xp", xp);
+                localStorage.setItem("level", level);
+                updateBar();
+            }
+
+            // Inicializar barra
+            updateBar();
+
+            // ⏳ Cada 1 minuto = +50 XP
+            setInterval(() => {
+                addXP(50);
+            }, 60000);
+        });
+    </script>
+
+    <script>
+        // Activa/desactiva mantenimiento
+        const mantenimiento = false;
+
+        if (mantenimiento) {
+            const overlay = document.createElement("div");
+            overlay.innerHTML = `
+      <style>
+        .overlay-mantenimiento {
+          position: fixed;
+          top: 0; left: 0;
+          width: 100%; height: 100%;
+          background: #0d1117; /* fondo oscuro */
+          color: #fff;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          z-index: 99999; /* siempre arriba */
+          font-family: sans-serif;
+          text-align: center;
+        }
+        .overlay-mantenimiento h1 {
+          font-size: 2.5rem;
+          margin-bottom: 1rem;
+        }
+        .overlay-mantenimiento p {
+          font-size: 1.2rem;
+          opacity: 0.9;
+        }
+      </style>
+      <div class="overlay-mantenimiento">
+        <h1>🚧 Mantenimiento en progreso 🚧</h1>
+        <p>Estamos trabajando para mejorar la página.<br>Vuelve pronto 🙌</p>
+      </div>
+    `;
+            document.body.appendChild(overlay);
+        }
+    </script>
+
+</body>
+
+</html>
